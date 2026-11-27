@@ -14,9 +14,6 @@ jobs:
         with:
           ruby-version: "3.3"
           bundler-cache: true
-      - name: Wait for PostgreSQL
-        run: |
-          until pg_isready -h localhost -U postgres -q; do sleep 1; done
       - run: bundle exec rubocop -f github
 
   test:
@@ -41,5 +38,11 @@ jobs:
         with:
           ruby-version: "3.3"
           bundler-cache: true
+      - name: Wait for PostgreSQL
+        run: |
+          until pg_isready -h localhost -U postgres -q; do sleep 1; done
       - run: bundle exec rake test
+      - name: Wait for PostgreSQL
+        run: |
+          until pg_isready -h localhost -U postgres -q; do sleep 1; done
       - run: bundle exec rake test:integration

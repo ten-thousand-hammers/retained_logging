@@ -7,7 +7,7 @@ on:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: superci
     steps:
       - uses: actions/checkout@v5
       - uses: ruby/setup-ruby@v1
@@ -18,7 +18,7 @@ jobs:
 
   test:
     name: test (${{ matrix.store }})
-    runs-on: ubuntu-latest
+    runs-on: superci
     strategy:
       fail-fast: false
       matrix:

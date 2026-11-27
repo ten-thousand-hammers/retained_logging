@@ -14,6 +14,9 @@ jobs:
         with:
           ruby-version: "3.3"
           bundler-cache: true
+      - name: Wait for PostgreSQL
+        run: |
+          until pg_isready -h localhost -U postgres -q; do sleep 1; done
       - run: bundle exec rubocop -f github
 
   test:
@@ -30,7 +33,6 @@ jobs:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: retained_logging_test
         ports: [ "5432:5432" ]
-        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       RETAINED_LOGGING_TEST_POSTGRES_URL: ${{ matrix.store == 'postgres' && 'postgres://postgres:postgres@localhost:5432/retained_logging_test' || '' }}
     steps:
